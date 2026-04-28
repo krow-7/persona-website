@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persona | Mystical Creations ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: #0f0a0f;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: #1a0f1a;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #c0a0c0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            color: #c8a2c8;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px rgba(192,160,192,0.5);
+            font-family: 'Georgia', serif;
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            color: #a080a0;
+            letter-spacing: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #c8a2c8;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #d4af37;
+            text-shadow: 0 0 5px rgba(212,175,55,0.5);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0f0a0f 0%, #1a0f1a 50%, #0a0510 100%);
+            color: #c8a2c8;
+            text-align: center;
+            padding: 5rem 0;
+            border-bottom: 1px solid #2a1a2a;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '✦';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            color: #d4af37;
+            opacity: 0.3;
+        }
+
+        .hero::after {
+            content: '✦';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: #d4af37;
+            opacity: 0.3;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: #d4af37;
+            text-shadow: 0 0 15px rgba(212,175,55,0.3);
+            font-family: 'Georgia', serif;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #c0a0c0;
+        }
+
+        .products {
+            padding: 4rem 0;
+            background: #0f0a0f;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: #c8a2c8;
+            font-family: 'Georgia', serif;
+            position: relative;
+        }
+
+        .section-title:before,
+        .section-title:after {
+            content: '✧';
+            margin: 0 15px;
+            color: #d4af37;
+            font-size: 1.5rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, #1a101a 0%, #0f0a0f 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s;
+            cursor: pointer;
+            border: 1px solid #2a1a2a;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: #c8a2c8;
+            box-shadow: 0 10px 25px rgba(192,160,192,0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-bottom: 1px solid #2a1a2a;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: #d4af37;
+            font-family: 'Georgia', serif;
+        }
+
+        .product-description {
+            color: #b0a0b0;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #c8a2c8;
+            margin-bottom: 1rem;
+        }
+
+        .view-details-btn {
+            display: inline-block;
+            background: transparent;
+            color: #c8a2c8;
+            padding: 0.6rem 1.5rem;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s;
+            border: 1px solid #c8a2c8;
+            cursor: pointer;
+            font-size: 0.9rem;
+            width: 100%;
+            font-family: 'Georgia', serif;
+        }
+
+        .view-details-btn:hover {
+            background: #c8a2c8;
+            color: #0f0a0f;
+            border-color: #d4af37;
+            box-shadow: 0 0 10px rgba(192,160,192,0.5);
+        }
+
+        .contact {
+            padding: 4rem 0;
+            background: linear-gradient(180deg, #0f0a0f 0%, #1a0f1a 100%);
+            border-top: 1px solid #2a1a2a;
+            border-bottom: 1px solid #2a1a2a;
+        }
+
+        .contact-info {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-item {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(26,15,26,0.6);
+            border-radius: 15px;
+            transition: all 0.3s;
+            border: 1px solid #2a1a2a;
+            backdrop-filter: blur(5px);
+        }
+
+        .contact-item:hover {
+            border-color: #c8a2c8;
+            transform: translateY(-3px);
+        }
+
+        .contact-item h3 {
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .contact-item p {
+            color: #c0a0c0;
+            font-size: 1.2rem;
+        }
+
+        .contact-item a {
+            color: #c8a2c8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: #d4af37;
+            text-decoration: underline;
+        }
+
+        .instagram-handle {
+            font-size: 1.3rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        footer {
+            background: #0a0510;
+            color: #a080a0;
+            text-align: center;
+            padding: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title:before,
+            .section-title:after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <h1>✦ PERSONA ✦</h1>
+                    <p>MYSTICAL CREATIONS</p>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#products">Offerings</a></li>
+                    <li><a href="#contact">Connect</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>✨ Welcome to Persona ✨</h2>
+            <p>Handcrafted accessories and jars • Mehendi tattoos • Tarot readings</p>
+        </div>
+    </section>
+
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">Our Mystical Offerings</h2>
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Connect With Us</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3> Instagram</h3>
+                    <p class="instagram-handle">
+                        <a href="https://instagram.com/relics.by.persona" target="_blank">@relics.by.persona</a>
+                    </p>
+                </div>
+                <div class="contact-item">
+                    <h3> Phone / WhatsApp</h3>
+                    <p><a href="tel:+919746551791">+91 97465 51791</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>✦ Persona — Handcrafted with intention ✦</p>
+        </div>
+    </footer>
+
+    <script>
+        // Product Data - ALL 4 products now use YOUR image
+        const products = [
+            {
+                id: 1,
+                name: "Glass Painted Candle Jars",
+                image: "https://i.postimg.cc/nLbFcyYd/candle4.jpg?w=600&h=400&fit=crop",
+                description: "Hand-painted jars with 4 free tealight candles. Each piece holds its own magic.",
+                price: "₹199",
+                fullDescription: "Hand painted with glass paints, these candle jars are sure to set the mood."
+            },
+            {
+                id: 2,
+                name: "Wire Jewelry",
+                image: "https://i.postimg.cc/nLbFcyYd/candle4.jpg?w=600&h=400&fit=crop",
+                description: "Elegant handcrafted wire jewelry.",
+                price: "₹59 - ₹139",
+                fullDescription: "Beautiful handcrafted wire jewelry, order custom pieces or choose from our selection of earcuffs, wristcuffs or armbands."
+            },
+            {
+                id: 3,
+                name: "Tarot Readings",
+                image: "https://i.postimg.cc/nLbFcyYd/candle4.jpg?w=600&h=400&fit=crop",
+                description: "Insightful tarot readings for guidance, clarity, and spiritual awakening.",
+                price: "₹99 - ₹149",
+                fullDescription: "Experience a personalized tarot reading session with our experienced intuitive reader."
+            },
+            {
+                id: 4,
+                name: "Mehendi Tattoos",
+                image: "https://i.postimg.cc/nLbFcyYd/candle4.jpg?w=600&h=400&fit=crop",
+                description: "Beautiful henna designs.",
+                price: "₹19 - ₹99",
+                fullDescription: "Our Mehendi artists create stunning henna designs ranging from small designs, custom pieces, boho style and cybersigilism."
+            }
+        ];
+
+        // Display products
+        function displayProducts() {
+            const productGrid = document.getElementById('productGrid');
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-image" loading="lazy">
+                    <div class="product-info">
+                        <h3 class="product-title">✦ ${product.name} ✦</h3>
+                        <p class="product-description">${product.description}</p>
+                        <p class="product-price">${product.price}</p>
+                        <button class="view-details-btn" onclick="viewProduct(${product.id})"> View Details </button>
+                    </div>
+                `;
+                productGrid.appendChild(productCard);
+            });
+        }
+
+        function viewProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            localStorage.setItem('selectedProduct', JSON.stringify(product));
+            window.location.href = 'product.html';
+        }
+
+        displayProducts();
+    </script>
+</body>
+</html>

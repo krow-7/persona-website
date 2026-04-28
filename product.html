@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persona | Product Details ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: #0f0a0f;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: #1a0f1a;
+            padding: 1rem 0;
+            border-bottom: 2px solid #c0a0c0;
+        }
+
+        header h2 {
+            color: #c8a2c8;
+            letter-spacing: 3px;
+            font-family: 'Georgia', serif;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 2rem 0;
+            color: #c8a2c8;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .back-link:hover {
+            color: #d4af37;
+            transform: translateX(-5px);
+        }
+
+        .product-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 2rem 0 4rem;
+        }
+
+        .product-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+            border: 1px solid #2a1a2a;
+        }
+
+        .product-info h1 {
+            font-size: 2rem;
+            color: #d4af37;
+            margin-bottom: 1rem;
+            font-family: 'Georgia', serif;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            color: #c8a2c8;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .description {
+            color: #b0a0b0;
+            margin: 1rem 0;
+            line-height: 1.8;
+        }
+
+        .inquiry-btn {
+            background: transparent;
+            color: #c8a2c8;
+            border: 1px solid #c8a2c8;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s;
+            width: 100%;
+            max-width: 300px;
+            font-family: 'Georgia', serif;
+        }
+
+        .inquiry-btn:hover {
+            background: #c8a2c8;
+            color: #0f0a0f;
+            border-color: #d4af37;
+            box-shadow: 0 0 15px rgba(192,160,192,0.4);
+        }
+
+        .contact-links {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #2a1a2a;
+        }
+
+        .contact-links p {
+            margin: 0.5rem 0;
+            color: #a080a0;
+        }
+
+        .contact-links a {
+            color: #c8a2c8;
+            text-decoration: none;
+        }
+
+        .contact-links a:hover {
+            color: #d4af37;
+        }
+
+        footer {
+            background: #0a0510;
+            color: #a080a0;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .product-detail {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .product-info h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h2>✦ PERSONA ✦</h2>
+        </div>
+    </header>
+
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to Offerings</a>
+        
+        <div class="product-detail" id="productDetail">
+            <!-- Product details loaded here -->
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>✦ Persona — Handcrafted with intention ✦</p>
+        </div>
+    </footer>
+
+    <script>
+        function loadProductDetail() {
+            const product = JSON.parse(localStorage.getItem('selectedProduct'));
+            
+            if (!product) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const productDetail = document.getElementById('productDetail');
+            productDetail.innerHTML = `
+                <div class="product-image">
+                    <img src="${product.image}" alt="${product.name}">
+                </div>
+                <div class="product-info">
+                    <h1>✦ ${product.name} ✦</h1>
+                    <div class="price">${product.price}</div>
+                    <div class="description">
+                        <strong>About this offering:</strong><br><br>
+                        ${product.fullDescription}
+                    </div>
+                    <button class="inquiry-btn" onclick="contactForInquiry()">
+                         Inquire Now 
+                    </button>
+                    <div class="contact-links">
+                        <p> <strong>Connect directly:</strong></p>
+                        <p>Instagram: <a href="https://instagram.com/relics.by.persona" target="_blank">@relics.by.persona</a></p>
+                        <p>Phone/WhatsApp: <a href="tel:+919746551791">+91 97465 51791</a></p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function contactForInquiry() {
+            alert("✨ Thank you for your interest in Persona! ✨\n\nPlease reach out via:\n Instagram: @relics.by.persona\n Phone/WhatsApp: +91 97465 51791\n\nWe'll get back to you shortly!");
+        }
+
+        loadProductDetail();
+    </script>
+</body>
+</html>
